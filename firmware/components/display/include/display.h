@@ -15,7 +15,7 @@
 #define PIN_NUM_CLK   10      // Conecta no CLK das matrizes
 
 
-#define SPI_CLK_SPEED 1000000 // Velocidade do CLK SPI; Default: 1 MHz
+#define SPI_CLK_SPEED 10000000  // Velocidade do CLK SPI; Default: 1 MHz
 
 #define NUM_MODULES   14      // Quantidade de matrizes 8x8 encadeadas. Útil para funções que mexem com todas as matrizes.
 
@@ -29,6 +29,7 @@
 #define MAX7219_REG_DISPLAY_TEST 0x0F
 
 #define DISPLAY_INTENSITY        0x01 // Intensidade default (Vai de 0x01 a 0x0F)
+#define DISPLAY_MIRRORED         1
 
 typedef enum {
     EYE_CMD_NO_CHANGE = 0,

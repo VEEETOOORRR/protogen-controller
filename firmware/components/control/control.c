@@ -45,10 +45,10 @@ static void control_task(void *){
             switch (event.type){
                 case EVENT_BOOP_TOUCHED: // Implementando desse jeito enquanto não penso numa forma melhor de controlar o tempo em que fica boopado
                     display_send_expression(&boop);
-                    ledstrip_change_color(RGB_STRIP_BOTH, 0, 16, (Rgb_led){100, 200, 0});
+                    ledstrip_change_color(RGB_STRIP_BOTH, 0, 16, (Rgb_led){0, 30, 255});
                     vTaskDelay(pdMS_TO_TICKS(2000));
                     display_send_expression(&neutral);
-                    ledstrip_change_color(RGB_STRIP_BOTH, 0, 16, (Rgb_led){255, 200, 0});
+                    ledstrip_change_color(RGB_STRIP_BOTH, 0, 16, (Rgb_led){255, 50, 255});
                     break;
 
                 case EVENT_BOOP_RELEASED:
@@ -71,20 +71,21 @@ static void control_task(void *){
 
                 case EVENT_IMU_TILT_RIGHT:
                     display_send_expression(&boop);
-                    ledstrip_change_color(RGB_STRIP_R, 0, 16, (Rgb_led){255, 200, 0});
+                    ledstrip_change_color(RGB_STRIP_R, 0, 16, (Rgb_led){255, 136, 0});
                     ledstrip_change_color(RGB_STRIP_L, 0, 16, (Rgb_led){0, 0, 0});
                     break;
 
                 case EVENT_IMU_TILT_LEFT:
                     display_send_expression(&boop);
-                    ledstrip_change_color(RGB_STRIP_L, 0, 16, (Rgb_led){255, 200, 0});
                     ledstrip_change_color(RGB_STRIP_R, 0, 16, (Rgb_led){0, 0, 0});
+                    ledstrip_change_color(RGB_STRIP_L, 0, 16, (Rgb_led){255, 136, 0});
                     break;
 
                 case EVENT_IMU_CENTERED:
                     display_send_expression(&neutral);
-                    ledstrip_change_color(RGB_STRIP_L, 0, 16, (Rgb_led){255, 200, 0});
-                    ledstrip_change_color(RGB_STRIP_R, 0, 16, (Rgb_led){255, 200, 0});
+                    display_send_expression(&silent_mouth);
+                    ledstrip_change_color(RGB_STRIP_L, 0, 16, (Rgb_led){0, 70, 71});
+                    ledstrip_change_color(RGB_STRIP_R, 0, 16, (Rgb_led){0, 70, 71});
                     break;
                     
                 default:
