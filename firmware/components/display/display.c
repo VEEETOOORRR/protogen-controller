@@ -183,7 +183,12 @@ static void display_update(StaticFace_t *buffer){
         for (int comando = 0; comando < 28; comando += 2) {
             int matriz_atual = comando / 2; // Vai de 0 a 13
             
-            tx_data[comando] = (MAX7219_REG_DIGIT0 + 7) - linha; // Gambiarra para inverter as matrizes de baixo pra cima
+            if (DISPLAY_MIRRORED) {
+                tx_data[comando] = MAX7219_REG_DIGIT0 + linha;
+            } else {
+                tx_data[comando] = (MAX7219_REG_DIGIT0 + 7) - linha;
+            }
+
             tx_data[comando + 1] = buffer_linearizado[matriz_atual][linha];
         }
 

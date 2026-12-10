@@ -14,6 +14,10 @@
 
 #define LSM6DS3_ADDR 0x6B
 
+#define ROLL_OFFSET        (-75.0f)
+#define TILTED_THRESHOLD   30.0f
+#define STRAIGHT_THRESHOLD 15.0f
+
 void imu_init();
 
 

@@ -9,7 +9,6 @@ static void lsm6ds3_write_reg(uint8_t reg, uint8_t data) {
     i2c_master_transmit(imu_handle, write_buf, sizeof(write_buf), -1);
 }
 
-// A Task que fará a leitura e o filtro complementar
 static void imu_task(void *arg) {
 
     system_event_t event = {.type = EVENT_IMU_CENTERED, .payload = 0};
@@ -18,7 +17,7 @@ static void imu_task(void *arg) {
     uint8_t data[12];
     
     float pitch = 0.0f;
-    float roll = 0.0f;
+    float roll = ROLL_OFFSET;
     float dt = 0.02f; // 20ms (50Hz)
 
     const float gyro_scale = 70.0f / 1000.0f; 
@@ -69,20 +68,22 @@ static void imu_task(void *arg) {
             roll  = 0.96f * (roll  + gx_dps * dt) + 0.04f * accel_roll;
 
             // 4. Lógica de Interação e Tratamento de Eventos
+            // Centraliza o ângulo em 0° quando a cabeça está reta (roll == ROLL_OFFSET == -75°)
+            float adjusted_roll = roll - ROLL_OFFSET;
+
             if (!is_tilted) {
-                if (roll > 30.0f) {
+                if (adjusted_roll > TILTED_THRESHOLD) {
                     is_tilted = true;
                     ESP_LOGI(TAG, "Cabeça inclinada para a Direita.");
                     event.type = EVENT_IMU_TILT_RIGHT;
                     control_send_event(&event);
-                } else if (roll < -30.0f) {
+                } else if (adjusted_roll < -TILTED_THRESHOLD) {
                     is_tilted = true;
                     ESP_LOGI(TAG, "Cabeça inclinada para a Esquerda.");
                     event.type = EVENT_IMU_TILT_LEFT;
                     control_send_event(&event);
                 }
-            } 
-            else if (roll > -15.0f && roll < 15.0f && is_tilted) {
+            } else if (adjusted_roll > -STRAIGHT_THRESHOLD && adjusted_roll < STRAIGHT_THRESHOLD) {
                 is_tilted = false;
                 ESP_LOGI(TAG, "Cabeça reta.");
                 event.type = EVENT_IMU_CENTERED;
@@ -92,8 +93,7 @@ static void imu_task(void *arg) {
         } else {
             ESP_LOGE(TAG, "Erro na leitura do I2C");
         }
-        
-        // Mantém ESTRITAMENTE a frequência de 50Hz (20ms)
+        printf("%f\n", roll);
         vTaskDelay(pdMS_TO_TICKS(20));
     }
 }
