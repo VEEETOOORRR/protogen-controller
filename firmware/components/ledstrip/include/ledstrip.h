@@ -4,8 +4,8 @@
 #include <stdint.h>
 #include "led_strip.h"
 
-#define PIN_LEDSTRIP_R 21
-#define PIN_LEDSTRIP_L 47
+#define PIN_LEDSTRIP_R 47
+#define PIN_LEDSTRIP_L 21
 
 #define QNT_LEDS 13
 
