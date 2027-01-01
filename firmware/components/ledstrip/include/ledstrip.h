@@ -7,8 +7,8 @@
 #include "freertos/queue.h"
 #include "led_strip.h"
 
-#define PIN_LEDSTRIP_R 4
-#define PIN_LEDSTRIP_L 5
+#define PIN_LEDSTRIP_R 47
+#define PIN_LEDSTRIP_L 21
 
 #define QNT_LEDS 13
 
